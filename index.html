@@ -3,224 +3,328 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marlene Choque Pérez | Frontend Engineer & UI/UX</title>
+  <title>Marlene Choque Pérez | Arquitecta de Soluciones & Software Engineer</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome for Icons -->
+  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
           colors: {
             brand: {
-              50: '#eef2ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#1e3a8a',
             }
           }
         }
       }
     }
   </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .shadow-card { box-shadow: none !important; border: 1px solid #e5e7eb !important; }
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 font-sans antialiased">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-brand-500 selection:text-white">
 
-  <!-- Navbar -->
-  <nav class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-800">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#" class="text-xl font-bold tracking-tight text-brand-600 dark:text-brand-500">Marlene Choque</a>
-      <div class="flex items-center space-x-6">
-        <a href="#about" class="hover:text-brand-600 transition">Sobre mí</a>
-        <a href="#skills" class="hover:text-brand-600 transition">Habilidades</a>
-        <a href="#experience" class="hover:text-brand-600 transition">Experiencia</a>
-        <a href="#projects" class="hover:text-brand-600 transition">Proyectos</a>
-        <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:text-brand-600">
-          <i id="theme-icon" class="fa-solid fa-moon"></i>
-        </button>
+  <!-- Floating Navigation Bar -->
+  <nav class="no-print fixed top-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-6 py-3 flex justify-between items-center">
+      <a href="#" class="text-lg font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-brand-600"></span>
+        Marlene Choque
+      </a>
+      <div class="flex items-center space-x-6 text-sm font-medium">
+        <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Sobre mí</a>
+        <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Experiencia</a>
+        <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Aptitudes</a>
+        <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Contacto</a>
+        
+        <!-- Print / Theme Controls -->
+        <div class="flex items-center gap-2 pl-4 border-l border-slate-200 dark:border-slate-800">
+          <button onclick="window.print()" title="Imprimir o Guardar PDF" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-print"></i>
+          </button>
+          <button id="theme-toggle" title="Cambiar Tema" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i id="theme-icon" class="fa-solid fa-moon"></i>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
 
-  <!-- Hero / Header Section -->
-  <section id="about" class="pt-32 pb-20 max-w-5xl mx-auto px-6">
-    <div class="flex flex-col md:flex-row items-center gap-10">
-      <div class="flex-1">
-        <span class="inline-block px-3 py-1 bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-500 text-sm font-semibold rounded-full mb-4">
-          Ingeniera de Sistemas & Frontend Developer
-        </span>
-        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-          Hola, soy Marlene Choque Pérez 👋
-        </h1>
-        <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-          Especializada en desarrollo Frontend (**React, JavaScript, TypeScript**) y diseño **UI/UX**. Enfocada en construir interfaces de usuario accesibles, atractivas y de alto rendimiento. Apasionada por el aprendizaje continuo y el liderazgo comunitario en tecnología (GDG).
-        </p>
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-6 pt-28 pb-16">
+    
+    <!-- HEADER / HERO SECTION -->
+    <section id="about" class="bg-white dark:bg-slate-900 rounded-2xl p-8 md:p-10 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-8">
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
         
-        <!-- Social & Action Links -->
-        <div class="flex flex-wrap gap-4 items-center">
-          <a href="https://www.linkedin.com/in/marlenechoqueperez/" target="_blank" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg shadow-md transition flex items-center gap-2">
-            <i class="fa-brands fa-linkedin"></i> LinkedIn
-          </a>
-          <a href="https://github.com" target="_blank" class="px-5 py-2.5 bg-gray-800 hover:bg-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600 text-white font-medium rounded-lg shadow-md transition flex items-center gap-2">
-            <i class="fa-brands fa-github"></i> GitHub
-          </a>
-          <a href="#contact" class="px-5 py-2.5 border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 font-medium rounded-lg transition">
-            Contacto
-          </a>
+        <!-- Profile Picture Container -->
+        <div class="relative group shrink-0">
+          <div class="w-36 h-36 md:w-40 md:h-40 rounded-2xl overflow-hidden border-2 border-brand-500/20 shadow-md bg-slate-100 dark:bg-slate-800">
+            <!-- REEMPLAZA "profile.jpg" POR LA RUTA DE TU FOTO -->
+            <img src="profile.jpg" alt="Marlene Choque Pérez" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Marlene+Choque&background=2563eb&color=fff&size=256';">
+          </div>
+          <span class="absolute -bottom-2 -right-2 px-3 py-1 bg-emerald-500 text-white text-xs font-semibold rounded-full border-2 border-white dark:border-slate-900 flex items-center gap-1.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Activa
+          </span>
+        </div>
+
+        <!-- Bio & Title -->
+        <div class="flex-1 text-center md:text-left">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Marlene Choque Pérez
+            </h1>
+          </div>
+          
+          <p class="text-lg font-semibold text-brand-600 dark:text-brand-400 mb-3">
+            Arquitecta de Soluciones & Senior Software Engineer
+          </p>
+          
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base mb-6 max-w-2xl">
+            Ingeniera de Sistemas con más de **8 años de experiencia** liderando la arquitectura de software, el diseño e implementación de soluciones bancarias críticas y el desarrollo Frontend escalable. Especializada en la transformación digital de servicios financieros, liderazgo técnico y negociación con stakeholders.
+          </p>
+
+          <!-- Quick Metadata Badge Info -->
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-brand-500"></i> Cochabamba, Bolivia</span>
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-brand-500"></i> Banco Bisa S.A.</span>
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-brand-500"></i> +8 Años de Experiencia</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="no-print flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <a href="https://www.linkedin.com/in/marlenechoqueperez/" target="_blank" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl shadow-sm hover:shadow transition flex items-center gap-2">
+              <i class="fa-brands fa-linkedin text-base"></i> LinkedIn Profile
+            </a>
+            <a href="mailto:tu-correo@email.com" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold rounded-xl transition flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-base"></i> Contactar
+            </a>
+          </div>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="py-16 bg-white dark:bg-gray-800/50 border-y border-gray-200 dark:border-gray-800">
-    <div class="max-w-5xl mx-auto px-6">
-      <h2 class="text-2xl font-bold mb-8 text-center">Habilidades Técnicas</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- MAIN WORK EXPERIENCE SECTION -->
+    <section id="experience" class="mb-8">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-briefcase text-brand-500"></i> Experiencia Profesional
+        </h2>
+        <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">2017 – Presente</span>
+      </div>
+
+      <div class="space-y-6">
         
-        <!-- Frontend -->
-        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
-          <div class="text-brand-600 text-2xl mb-3"><i class="fa-solid fa-code"></i></div>
-          <h3 class="font-bold text-lg mb-3">Frontend Development</h3>
-          <ul class="space-y-2 text-gray-600 dark:text-gray-300 text-sm">
-            <li>• JavaScript (ES6+) / TypeScript</li>
-            <li>• React.js / Next.js</li>
-            <li>• HTML5 / CSS3 / SASS</li>
-            <li>• Tailwind CSS / Bootstrap</li>
+        <!-- COMPANY 1: BANCO BISA S.A. -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm relative">
+          <!-- Company Header -->
+          <div class="flex items-start justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4 mb-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 font-bold text-xl">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Banco Bisa S.A.</h3>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Jornada completa • 5 años 9 meses</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roles Timeline within Banco BISA -->
+          <div class="space-y-8 pl-4 border-l-2 border-slate-200 dark:border-slate-800 ml-2">
+            
+            <!-- Role 1.1 -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 w-3 h-3 rounded-full bg-brand-600 border-2 border-white dark:border-slate-900"></span>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                <h4 class="font-bold text-slate-900 dark:text-white text-base">Arquitecto de Soluciones</h4>
+                <span class="px-2.5 py-0.5 bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 text-xs font-semibold rounded-full w-fit">jul. 2023 – Presente</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Cochabamba, Bolivia</p>
+              <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+                <li>Diseño y definición de la arquitectura técnica para sistemas financieros distribuidos y de alta disponibilidad.</li>
+                <li>Liderazgo técnico en la integración de plataformas bancarias, APIs de pago y sistemas core.</li>
+                <li>Negociación técnica con proveedores, equipos multidisciplinarios y toma de decisiones con stakeholders clave.</li>
+                <li>Evaluación y mitigación de riesgos de ciberseguridad, escalabilidad y rendimiento operacional.</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md">Arquitectura de Software</span>
+                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md">Negociación</span>
+                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md">Sistemas Bancarios</span>
+              </div>
+            </div>
+
+            <!-- Role 1.2 -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-700 border-2 border-white dark:border-slate-900"></span>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                <h4 class="font-semibold text-slate-800 dark:text-slate-200 text-base">Desarrollador Soluciones Front End</h4>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">dic. 2020 – oct. 2023 (2 años 11 meses)</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Bolivia</p>
+              <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+                <li>Desarrollo e implementación de canales digitales y banca por internet enfocados en la experiencia del usuario (UI/UX).</li>
+                <li>Optimización del rendimiento web, asegurando altos estándares de seguridad bancaria y accesibilidad.</li>
+                <li>Colaboración estrecha en células ágiles (Scrum) para la entrega continua de módulos financieros.</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- COMPANY 2: SALAMANCA SOLUTIONS INTERNATIONAL -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-start justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4 mb-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 font-bold text-xl">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Software Engineer</h3>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Salamanca Solutions International • Jornada completa</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">nov. 2018 – dic. 2020</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Cochabamba, Bolivia</p>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+            <li>Ingeniería y desarrollo de software a medida para clientes internacionales bajo estándares globales de calidad.</li>
+            <li>Implementación de arquitectura cliente-servidor, consumo e integración de servicios RESTful.</li>
+            <li>Prácticas continuas de revisión de código (Code Reviews), pruebas unitarias y metodologías ágiles.</li>
           </ul>
         </div>
 
-        <!-- UI/UX & Design -->
-        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
-          <div class="text-brand-600 text-2xl mb-3"><i class="fa-solid fa-pen-nib"></i></div>
-          <h3 class="font-bold text-lg mb-3">UI/UX & Herramientas</h3>
-          <ul class="space-y-2 text-gray-600 dark:text-gray-300 text-sm">
-            <li>• Figma / Prototipado UI</li>
-            <li>• Design Systems & Arquitectura</li>
-            <li>• Git / GitHub / Control de Versiones</li>
-            <li>• REST APIs / Firebase</li>
-          </ul>
-        </div>
-
-        <!-- Soft Skills & Community -->
-        <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
-          <div class="text-brand-600 text-2xl mb-3"><i class="fa-solid fa-users"></i></div>
-          <h3 class="font-bold text-lg mb-3">Liderazgo & Metodologías</h3>
-          <ul class="space-y-2 text-gray-600 dark:text-gray-300 text-sm">
-            <li>• Organización de Eventos Tech (GDG)</li>
-            <li>• Trabajo en Equipo & Scrum/Agile</li>
-            <li>• Mentoría & Charlas Técnicas</li>
-            <li>• Resolución de Problemas</li>
+        <!-- COMPANY 3: EMTAGAS -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-start justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4 mb-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 font-bold text-xl">
+                <i class="fa-solid fa-fire"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Desarrollador de software</h3>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Empresa Tarijeña del Gas "EMTAGAS" • Jornada parcial</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">oct. 2017 – jun. 2018</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Tarija, Bolivia</p>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+            <li>Desarrollo de módulos del sistema informático interno para el control y gestión del servicio de gas.</li>
+            <li>Mantenimiento de bases de datos relacionales e implementación de reportes automatizados.</li>
           </ul>
         </div>
 
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Experience & Community -->
-  <section id="experience" class="py-20 max-w-5xl mx-auto px-6">
-    <h2 class="text-2xl font-bold mb-10 text-center">Experiencia & Liderazgo</h2>
-    <div class="space-y-8 relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:-ml-px before:w-0.5 before:bg-gray-200 dark:before:bg-gray-800">
+    <!-- SKILLS & COMPETENCIES -->
+    <section id="skills" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
       
-      <!-- Item 1 -->
-      <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-        <div class="flex items-center justify-center w-9 h-9 rounded-full border border-white dark:border-gray-900 bg-brand-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-          <i class="fa-solid fa-laptop-code text-xs"></i>
-        </div>
-        <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-          <span class="text-xs font-semibold text-brand-600 dark:text-brand-500">2023 - Presente</span>
-          <h3 class="font-bold text-lg">Frontend Developer</h3>
-          <p class="text-sm text-gray-500 mb-3">Desarrollo Web & Proyectos</p>
-          <p class="text-sm text-gray-600 dark:text-gray-300">
-            Diseño e implementación de interfaces interactivas con React y Tailwind CSS. Consumo de APIs RESTful y optimización de experiencia de usuario (UX).
-          </p>
+      <!-- Technical Aptitudes -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-microchip text-brand-500"></i> Competencias Técnicas
+        </h3>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Arquitectura de Soluciones & Sistemas</span>
+              <span class="text-brand-600 dark:text-brand-400">Avanzado</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div class="bg-brand-600 h-full w-[92%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Desarrollo Front End (React / JavaScript / Web)</span>
+              <span class="text-brand-600 dark:text-brand-400">Avanzado</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div class="bg-brand-600 h-full w-[90%]"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Integración de APIs & Banca Digital</span>
+              <span class="text-brand-600 dark:text-brand-400">Avanzado</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div class="bg-brand-600 h-full w-[88%]"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Item 2 -->
-      <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-        <div class="flex items-center justify-center w-9 h-9 rounded-full border border-white dark:border-gray-900 bg-brand-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-          <i class="fa-solid fa-bullhorn text-xs"></i>
-        </div>
-        <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-          <span class="text-xs font-semibold text-brand-600 dark:text-brand-500">Comunidad</span>
-          <h3 class="font-bold text-lg">Organizadora & Speaker</h3>
-          <p class="text-sm text-gray-500 mb-3">Google Developer Group (GDG)</p>
-          <p class="text-sm text-gray-600 dark:text-gray-300">
-            Co-organización de conferencias tecnológicas y talleres prácticos sobre desarrollo web, inteligencia artificial e inclusión digital.
-          </p>
+      <!-- Soft Skills & Leadership -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-user-check text-brand-500"></i> Liderazgo & Negociación
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-semibold rounded-lg border border-brand-200 dark:border-brand-800/50">
+            🤝 Negociación Técnica
+          </span>
+          <span class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-semibold rounded-lg border border-brand-200 dark:border-brand-800/50">
+            📊 Liderazgo de Proyectos
+          </span>
+          <span class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-semibold rounded-lg border border-brand-200 dark:border-brand-800/50">
+            🌐 Comunidades Tech (GDG)
+          </span>
+          <span class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-semibold rounded-lg border border-brand-200 dark:border-brand-800/50">
+            🔄 Metodologías Ágiles (Scrum)
+          </span>
+          <span class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300 text-xs font-semibold rounded-lg border border-brand-200 dark:border-brand-800/50">
+            🎨 UI/UX & Prototipado
+          </span>
         </div>
       </div>
 
-    </div>
-  </section>
+    </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="py-16 bg-white dark:bg-gray-800/50 border-t border-gray-200 dark:border-gray-800">
-    <div class="max-w-5xl mx-auto px-6">
-      <h2 class="text-2xl font-bold mb-8 text-center">Proyectos Destacados</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- FOOTER / CONTACT -->
+    <footer id="contact" class="no-print bg-slate-900 text-white rounded-2xl p-8 md:p-10 text-center relative overflow-hidden">
+      <div class="relative z-10 max-w-xl mx-auto">
+        <h2 class="text-2xl font-bold mb-2">Conectemos</h2>
+        <p class="text-slate-400 text-sm mb-6">Disponible para consultas técnicas, networking y proyectos de alto impacto.</p>
         
-        <!-- Project 1 -->
-        <div class="bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 flex flex-col justify-between">
-          <div class="p-6">
-            <h3 class="font-bold text-xl mb-2">Portfolio / Web App Frontend</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
-              Plataforma web accesible con soporte para modo oscuro, optimizada para SEO y tiempos de carga rápidos.
-            </p>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded">React</span>
-              <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded">Tailwind CSS</span>
-              <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded">JavaScript</span>
-            </div>
-          </div>
-          <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center text-sm">
-            <a href="https://github.com" target="_blank" class="text-brand-600 font-medium hover:underline flex items-center gap-1">
-              Ver Código <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-          </div>
+        <div class="flex justify-center items-center gap-4">
+          <a href="https://www.linkedin.com/in/marlenechoqueperez/" target="_blank" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-brand-600 transition flex items-center justify-center text-lg">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:tu-correo@email.com" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-brand-600 transition flex items-center justify-center text-lg">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
         </div>
-
-        <!-- Project 2 -->
-        <div class="bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 flex flex-col justify-between">
-          <div class="p-6">
-            <h3 class="font-bold text-xl mb-2">Diseño de Sistema UI/UX</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
-              Diseño de componentes reutilizables y prototipos interactivos en Figma orientados al usuario final.
-            </p>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded">Figma</span>
-              <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded">UI/UX</span>
-              <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded">Prototyping</span>
-            </div>
-          </div>
-          <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center text-sm">
-            <a href="https://figma.com" target="_blank" class="text-brand-600 font-medium hover:underline flex items-center gap-1">
-              Ver Prototipo <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- Footer / Contact -->
-  <footer id="contact" class="py-12 bg-gray-900 text-gray-400 text-center border-t border-gray-800">
-    <div class="max-w-5xl mx-auto px-6">
-      <h2 class="text-2xl font-bold text-white mb-3">¿Conectamos?</h2>
-      <p class="text-sm mb-6">Estoy abierta a oportunidades de desarrollo Frontend y colaboraciones.</p>
-      <div class="flex justify-center space-x-6 text-xl mb-8">
-        <a href="https://www.linkedin.com/in/marlenechoqueperez/" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-github"></i></a>
-        <a href="mailto:tu-email@correo.com" class="hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
-      </div>
-      <p class="text-xs">&copy; Marlene Choque Pérez. Todos los derechos reservados.</p>
-    </div>
-  </footer>
+  </main>
 
   <!-- Dark Mode Script -->
   <script>
